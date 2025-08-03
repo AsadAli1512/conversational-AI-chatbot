@@ -44,7 +44,7 @@ def markdown_table_to_html(lines):
         html.append(f"<th>{h}</th>")
     html.append("</tr></thead><tbody>")
 
-    for line in lines[2:]:  # skipping header + separator
+    for line in lines[2:]:  
         if "|" in line:
             row = [cell.strip() for cell in line.split("|") if cell.strip()]
             html.append("<tr>")
@@ -55,13 +55,13 @@ def markdown_table_to_html(lines):
     return "".join(html)
 
 def format_bot_response(text):
-    # Headings with #
+  #For headings
     text = re.sub(r"^# (.*)$", r"<h4 style='color:#ff4081;'>\1</h4>", text, flags=re.MULTILINE)
 
-    # ✅ Numbered headings like "1. Title:", "2) Topic:"
+    #for Numerical headings
     text = re.sub(r"^(\d+[.)]\s[^:\n]+:)", r"<h4 style='color:#333; font-weight:600;'>\1</h4>", text, flags=re.MULTILINE)
 
-    # Bold & Italic
+    #for Bold & Italic
     text = re.sub(r"\*\*(.*?)\*\*", r"<b>\1</b>", text)
     text = re.sub(r"\*(.*?)\*", r"<i>\1</i>", text)
 
@@ -88,10 +88,9 @@ def chat():
 
         content = response.choices[0].message.content.strip()
         
-        # ✅ Use formatter for bold, headings, tables, etc.
         formatted_content = format_bot_response(content)
 
-        reply = f"🤖 ASAD's Chatbot:<br><br>{formatted_content}"
+        reply = f"🤖 ASAD's Bot:<br><br>{formatted_content}"
         return jsonify({"reply": reply})
     except Exception as e:
         return jsonify({"reply": f"❌ Error: {str(e)}"}), 500

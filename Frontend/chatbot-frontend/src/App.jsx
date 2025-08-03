@@ -57,7 +57,7 @@ function App() {
       const data = await res.json();
       setChat(prev => [...prev.slice(0, -1), { type: 'bot', text: data.reply, liked: null }]);
     } catch {
-      setChat(prev => [...prev.slice(0, -1), { type: 'bot', text: '❌ Server error.' }]);
+      setChat(prev => [...prev.slice(0, -1), { type: 'bot', text: ' Server error.' }]);
     }
   };
 
@@ -70,7 +70,7 @@ function App() {
 
   const handleCopy = (text) => {
     navigator.clipboard.writeText(text.replace(/<br>/g, '\n').replace(/<[^>]*>/g, ''));
-    alert("Copied to clipboard ✅");
+    alert("Copied to clipboard ");
   };
 
   const toggleFeedback = (index, type) => {
@@ -108,7 +108,7 @@ function App() {
   return (
     <div className="app-container">
       <div className="chatbox">
-        <h2 className="chat-title">ASAD's Chatbot 🤖</h2>
+        <h2 className="chat-title">ASAD's Bot 🤖</h2>
         <div className="chat-messages">
           {chat.map((msg, idx) => (
             <div

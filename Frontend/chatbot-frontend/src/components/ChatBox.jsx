@@ -1,20 +1,3 @@
-// import React from 'react';
-
-// const ChatBox = ({ chat }) => {
-//   return (
-//     <div className="chat-box">
-//       {chat.map((msg, i) => (
-//         <div key={i} className={msg.type}>
-//           <p>{msg.text}</p>
-//         </div>
-//       ))}
-//     </div>
-//   );
-// };
-
-// export default ChatBox;
-
-
 import React, { useState } from 'react';
 
 function ChatBox() {
