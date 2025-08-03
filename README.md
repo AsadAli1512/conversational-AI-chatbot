@@ -18,4 +18,9 @@ A full-stack chatbot using ReactJS (frontend) + Flask (backend) powered by Mistr
 cd backend
 pip install flask flask-cors openai
 python app.py
+
+### Frontend:
+cd frontend
+npm install
+npm start
 ```
